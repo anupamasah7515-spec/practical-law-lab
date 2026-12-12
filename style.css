@@ -1,0 +1,195 @@
+/* PRACTICAL LAW LAB - WEBSITE DESIGN */
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	font-family: Arial, sans-serif;
+	background-color: #F5F2EB;
+	color: #142B49;
+	line-height: 1.6;
+}
+
+/* NAVIGATION BAR */
+
+header {
+	background-color: #142B49;
+	color: white;
+	padding: 22px 7%;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 18px;
+}
+
+.logo {
+	font-size: 21px;
+	font-weight: bold;
+	letter-spacing: 1px;
+}
+
+.logo span {
+	color: #D5B77A;
+}
+
+nav {
+	display: flex;
+	gap: 25px;
+	flex-wrap: wrap;
+}
+
+nav a {
+	color: white;
+	text-decoration: none;
+}
+
+nav a:hover {
+	color: #D5B77A;
+}
+
+.nav-button,
+.main-button {
+	background-color: #D5B77A;
+	color: #142B49;
+	padding: 12px 22px;
+	text-decoration: none;
+	border-radius: 5px;
+	font-weight: bold;
+}
+
+/* HERO SECTION */
+
+.hero {
+	padding: 110px 10%;
+	background-color: #142B49;
+	color: white;
+	text-align: left;
+}
+
+.tagline {
+	color: #D5B77A;
+	letter-spacing: 2px;
+	font-size: 13px;
+	font-weight: bold;
+}
+
+.hero h1 {
+	font-size: 55px;
+	line-height: 1.2;
+	margin: 25px 0;
+}
+
+.hero h1 span {
+	color: #D5B77A;
+}
+
+.intro {
+	max-width: 600px;
+	margin-bottom: 35px;
+	color: #E1E6EE;
+	font-size: 17px;
+}
+
+/* ABOUT SECTION */
+
+.about,
+.projects,
+.contact {
+	padding: 75px 10%;
+	text-align: center;
+}
+
+.about p,
+.projects > p,
+.contact p {
+	max-width: 700px;
+	margin: 15px auto;
+	color: #526174;
+}
+
+/* PROJECT CARDS */
+
+.project-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 22px;
+	margin-top: 35px;
+}
+
+.project-card {
+	background-color: white;
+	padding: 30px;
+	border-radius: 10px;
+	text-align: left;
+	border: 1px solid #E4DED2;
+	transition: transform 0.2s;
+}
+
+.project-card:hover {
+	transform: translateY(-5px);
+}
+
+.project-card h3 {
+	color: #142B49;
+	margin-bottom: 12px;
+}
+
+.project-card p {
+	color: #667085;
+}
+
+/* CONTACT SECTION */
+
+.contact {
+	background-color: #EAE4D8;
+}
+
+/* FOOTER */
+
+footer {
+	background-color: #142B49;
+	color: white;
+	text-align: center;
+	padding: 25px;
+	font-size: 14px;
+}
+
+/* MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 700px) {
+	header {
+		flex-direction: column;
+		text-align: center;
+	}
+
+	nav {
+		justify-content: center;
+	}
+
+	.hero {
+		padding: 75px 7%;
+		text-align: center;
+	}
+
+	.hero h1 {
+		font-size: 38px;
+	}
+
+	.project-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.about,
+	.projects,
+	.contact {
+		padding: 55px 7%;
+	}
+}
