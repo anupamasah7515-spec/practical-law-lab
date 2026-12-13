@@ -11,3 +11,9 @@ const supabase = createClient(
 );
 
 console.log('Practical Law Lab connected to Supabase!');
+
+const { data, error } = await supabase
+  .from('profiles')
+  .select('*');
+
+console.log('Database test:', { data, error });
