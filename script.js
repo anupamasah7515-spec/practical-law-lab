@@ -3,7 +3,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
 // Supabase project details
 const SUPABASE_URL = 'https://nvcdxltntltvkzxsbemu.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_de-4P-N-A7522syUZbp1ig_5CbyeZUk;
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_de-4P-N-A7522syUZbp1ig_5CbyeZUk';
 
 // Connect to Supabase
 const supabase = createClient(
