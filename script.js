@@ -6,7 +6,11 @@ const SUPABASE_URL = 'https://nvcdxltntltvkzxsbemu.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_de-4P-N-A7522syUZbp1ig_5CbyeZUk';
 
 // Connect to Supabase
-const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const supabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
 
 // STUDENT SIGNUP
 const signupForm = document.getElementById('signup-form');
@@ -41,8 +45,14 @@ signupForm.addEventListener('submit', async function (event) {
     signupForm.reset();
 });
 
+
 // STUDENT LOGIN
 const loginForm = document.getElementById('login-form');
+const signupSection = document.getElementById('signup');
+const loginSection = document.getElementById('login');
+const dashboard = document.getElementById('dashboard');
+const studentName = document.getElementById('student-name');
+const logoutButton = document.getElementById('logout-button');
 
 loginForm.addEventListener('submit', async function (event) {
     event.preventDefault();
@@ -60,9 +70,44 @@ loginForm.addEventListener('submit', async function (event) {
         return;
     }
 
-    alert('Welcome back to Practical Law Lab! You are logged in.');
+    // Get student's profile
+    const { data: profile, error: profileError } = await supabase
+        .from('profiles')
+        .select('full_name')
+        .eq('id', data.user.id)
+        .single();
+
+    const name = profile?.full_name ||
+        data.user.user_metadata?.full_name ||
+        'Student';
+
+    studentName.textContent = 'Welcome, ' + name + '!';
+
+    signupSection.hidden = true;
+    loginSection.hidden = true;
+    dashboard.hidden = false;
 
     loginForm.reset();
 
-    console.log('Logged-in student:', data.user);
+    if (profileError) {
+        console.log('Profile information:', profileError.message);
+    }
+
+    alert('Welcome to your Student Dashboard!');
+});
+
+// STUDENT LOGOUT
+logoutButton.addEventListener('click', async function () {
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+        alert('Logout failed: ' + error.message);
+        return;
+    }
+
+    dashboard.hidden = true;
+    signupSection.hidden = false;
+    loginSection.hidden = false;
+
+    alert('You have successfully logged out.');
 });
