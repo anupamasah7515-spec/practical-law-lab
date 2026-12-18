@@ -8,7 +8,6 @@ const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_de-4P-N-A7522syUZbp1ig_5CbyeZUk
 // Connect to Supabase
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-
 // STUDENT SIGNUP
 const signupForm = document.getElementById('signup-form');
 
