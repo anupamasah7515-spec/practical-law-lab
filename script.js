@@ -90,6 +90,7 @@ loginForm.addEventListener('submit', async function (event) {
 
     loginLink.hidden = true;
     signupLink.hidden = true;
+    logoutButton.hidden = false;
 
     signupSection.hidden = true;
     loginSection.hidden = true;
@@ -119,6 +120,7 @@ logoutButton.addEventListener('click', async function () {
     welcomeUser.hidden = true;
     loginLink.hidden = false;
     signupLink.hidden = false;
+    logoutButton.hidden = true;
 
     alert('You have successfully logged out.');
 });
