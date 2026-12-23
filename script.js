@@ -13,15 +13,21 @@ const supabase = createClient(
 
 
 // STUDENT SIGNUP
+
 const signupForm = document.getElementById('signup-form');
 
 signupForm.addEventListener('submit', async function (event) {
     event.preventDefault();
 
     const fullName = document.getElementById('full-name').value.trim();
-    const university = document.getElementById('university').value.trim();
+    const accountType = document.querySelector('input[name="account-type"]:checked')?.value;
     const email = document.getElementById('email').value.trim();
     const password = document.getElementById('password').value;
+
+    if (!accountType) {
+        alert('Please select Student or Legal Professional.');
+        return;
+    }
 
     const { data, error } = await supabase.auth.signUp({
         email: email,
@@ -29,7 +35,7 @@ signupForm.addEventListener('submit', async function (event) {
         options: {
             data: {
                 full_name: fullName,
-                university: university
+                account_type: accountType
             },
             emailRedirectTo: window.location.href
         }

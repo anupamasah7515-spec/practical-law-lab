@@ -140,35 +140,65 @@
 			<p>Learn by doing. Build skills with every project.</p>
 		</section>
 
+
+<!-- SIGNUP SECTION -->
 <section class="signup" id="signup">
+
     <h2>Join Practical Law Lab</h2>
-    <p>Create your student account and start building practical legal skills.</p>
+    <p>Choose your account type to get started.</p>
 
     <form id="signup-form">
-        <input type="text" id="full-name" placeholder="Full Name" required>
 
-        <input type="text" id="university" placeholder="University Name" required>
+        <div class="account-type-options">
+
+            <label class="account-option">
+                <input type="radio" name="account-type" value="student" required>
+                <span>
+                    <strong>Student</strong>
+                    <small>For law students and graduates</small>
+                </span>
+            </label>
+
+            <label class="account-option">
+                <input type="radio" name="account-type" value="professional" required>
+                <span>
+                    <strong>Legal Professional</strong>
+                    <small>For advocates, lawyers and other legal professionals</small>
+                </span>
+            </label>
+
+        </div>
+
+        <input type="text" id="full-name" placeholder="Full Name" required>
 
         <input type="email" id="email" placeholder="Email Address" required>
 
         <input type="password" id="password" placeholder="Create Password" minlength="8" required>
 
-        <button type="submit">Create Student Account</button>
+        <button type="submit">Create Account</button>
+
     </form>
 </section>
 
+<!-- LOGIN SECTION -->
 <section class="login" id="login">
+
     <h2>Student Login</h2>
     <p>Welcome back to Practical Law Lab!</p>
 
     <form id="login-form">
+
         <input type="email" id="login-email" placeholder="Email Address" required>
 
         <input type="password" id="login-password" placeholder="Password" required>
 
         <button type="submit">Login</button>
+
     </form>
+
 </section>
+                   
+
 <section class="dashboard" id="dashboard" hidden>
 
     <h2>Welcome to Practical Law Lab!</h2>
