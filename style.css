@@ -20,14 +20,20 @@ body {
 /* NAVIGATION BAR */
 
 header {
-	background-color: #142B49;
-	color: white;
-	padding: 22px 7%;
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	flex-wrap: wrap;
-	gap: 18px;
+	
+    background-color: #142B49;
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
 }
 
 .logo {
@@ -53,6 +59,28 @@ nav a {
 
 nav a:hover {
 	color: #D5B77A;
+}
+
+nav .login-button {
+    background-color: #D5B77A;
+    color: #142B49;
+    padding: 8px 18px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+nav .signup-button {
+    background-color: white;
+    color: #142B49;
+    padding: 8px 18px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+nav .login-button:hover,
+nav .signup-button:hover {
+    background-color: #D5B77A;
+    color: #142B49;
 }
 
 .nav-button,
