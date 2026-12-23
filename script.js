@@ -53,6 +53,9 @@ const loginSection = document.getElementById('login');
 const dashboard = document.getElementById('dashboard');
 const studentName = document.getElementById('student-name');
 const logoutButton = document.getElementById('logout-button');
+const welcomeUser = document.getElementById('welcome-user');
+const loginLink = document.querySelector('.login-button');
+const signupLink = document.querySelector('.signup-button');
 
 loginForm.addEventListener('submit', async function (event) {
     event.preventDefault();
@@ -82,6 +85,11 @@ loginForm.addEventListener('submit', async function (event) {
         'Student';
 
     studentName.textContent = 'Welcome, ' + name + '!';
+    welcomeUser.textContent = 'Welcome, ' + name + '!';
+    welcomeUser.hidden = false;
+
+    loginLink.hidden = true;
+    signupLink.hidden = true;
 
     signupSection.hidden = true;
     loginSection.hidden = true;
@@ -108,6 +116,9 @@ logoutButton.addEventListener('click', async function () {
     dashboard.hidden = true;
     signupSection.hidden = false;
     loginSection.hidden = false;
+    welcomeUser.hidden = true;
+    loginLink.hidden = false;
+    signupLink.hidden = false;
 
     alert('You have successfully logged out.');
 });

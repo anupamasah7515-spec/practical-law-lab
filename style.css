@@ -221,3 +221,10 @@ footer {
 		padding: 55px 7%;
 	}
 }
+/* Welcome message in top navigation */
+#welcome-user {
+    color: #D5B77A;
+    font-weight: bold;
+    padding: 8px 12px;
+    font-size: 15px;
+}
