@@ -92,6 +92,8 @@ const name = profile?.full_name ||
     'User';
 
 const accountType = data.user.user_metadata?.account_type || 'student';
+const studentProjects = document.getElementById('student-projects');
+const professionalProjects = document.getElementById('professional-projects');
 
 welcomeUser.textContent = 'Welcome, ' + name + '!';
 welcomeUser.hidden = false;
@@ -102,7 +104,8 @@ signupSection.hidden = true;
 loginSection.hidden = true;
 
 if (accountType === 'professional') {
-
+     studentProjects.hidden = true;
+    professionalProjects.hidden = false;
     professionalName.textContent = 'Welcome, ' + name + '!';
     professionalDashboard.hidden = false;
     dashboard.hidden = true;
@@ -110,7 +113,8 @@ if (accountType === 'professional') {
     alert('Welcome to your Legal Professional Dashboard!');
 
 } else {
-
+    studentProjects.hidden = false;
+    professionalProjects.hidden = true;
     studentName.textContent = 'Welcome, ' + name + '!';
     dashboard.hidden = false;
     professionalDashboard.hidden = true;
@@ -152,6 +156,8 @@ logoutButton.addEventListener('click', async function () {
 // PROJECT LIBRARY NAVIGATION
 
 const exploreProjects = document.getElementById('explore-projects');
+const professionalExploreProjects = document.getElementById('professional-explore-projects');
+console.log('Explore Projects:', exploreProjects);
 const projectLibrary = document.getElementById('project-library');
 const backToDashboard = document.getElementById('back-to-dashboard');
 
@@ -159,8 +165,17 @@ exploreProjects.addEventListener('click', function () {
     dashboard.hidden = true;
     projectLibrary.hidden = false;
 });
+professionalExploreProjects.addEventListener('click', function () {
+    professionalDashboard.hidden = true;
+    projectLibrary.hidden = false;
+});
 
 backToDashboard.addEventListener('click', function () {
     projectLibrary.hidden = true;
-    dashboard.hidden = false;
+
+    if (professionalDashboard.hidden === false) {
+        professionalDashboard.hidden = false;
+    } else {
+        dashboard.hidden = false;
+    }
 });
