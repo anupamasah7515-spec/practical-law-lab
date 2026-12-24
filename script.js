@@ -13,7 +13,6 @@ const supabase = createClient(
 
 
 // STUDENT SIGNUP
-
 const signupForm = document.getElementById('signup-form');
 
 signupForm.addEventListener('submit', async function (event) {
@@ -57,6 +56,8 @@ const loginForm = document.getElementById('login-form');
 const signupSection = document.getElementById('signup');
 const loginSection = document.getElementById('login');
 const dashboard = document.getElementById('dashboard');
+const professionalDashboard = document.getElementById('professional-dashboard');
+const professionalName = document.getElementById('professional-name');
 const studentName = document.getElementById('student-name');
 const logoutButton = document.getElementById('logout-button');
 const welcomeUser = document.getElementById('welcome-user');
@@ -79,36 +80,50 @@ loginForm.addEventListener('submit', async function (event) {
         return;
     }
 
-    // Get student's profile
-    const { data: profile, error: profileError } = await supabase
-        .from('profiles')
-        .select('full_name')
-        .eq('id', data.user.id)
-        .single();
+    // Get user's profile
+const { data: profile, error: profileError } = await supabase
+    .from('profiles')
+    .select('full_name')
+    .eq('id', data.user.id)
+    .single();
 
-    const name = profile?.full_name ||
-        data.user.user_metadata?.full_name ||
-        'Student';
+const name = profile?.full_name ||
+    data.user.user_metadata?.full_name ||
+    'User';
+
+const accountType = data.user.user_metadata?.account_type || 'student';
+
+welcomeUser.textContent = 'Welcome, ' + name + '!';
+welcomeUser.hidden = false;
+
+loginLink.hidden = true;
+signupLink.hidden = true;
+signupSection.hidden = true;
+loginSection.hidden = true;
+
+if (accountType === 'professional') {
+
+    professionalName.textContent = 'Welcome, ' + name + '!';
+    professionalDashboard.hidden = false;
+    dashboard.hidden = true;
+
+    alert('Welcome to your Legal Professional Dashboard!');
+
+} else {
 
     studentName.textContent = 'Welcome, ' + name + '!';
-    welcomeUser.textContent = 'Welcome, ' + name + '!';
-    welcomeUser.hidden = false;
-
-    loginLink.hidden = true;
-    signupLink.hidden = true;
-    logoutButton.hidden = false;
-
-    signupSection.hidden = true;
-    loginSection.hidden = true;
     dashboard.hidden = false;
-
-    loginForm.reset();
-
-    if (profileError) {
-        console.log('Profile information:', profileError.message);
-    }
+    professionalDashboard.hidden = true;
 
     alert('Welcome to your Student Dashboard!');
+}
+
+logoutButton.hidden = false;
+loginForm.reset();
+
+if (profileError) {
+    console.log('Profile information:', profileError.message);
+}
 });
 
 // STUDENT LOGOUT
@@ -121,6 +136,7 @@ logoutButton.addEventListener('click', async function () {
     }
 
     dashboard.hidden = true;
+    professionalDashboard.hidden = true;
     signupSection.hidden = false;
     loginSection.hidden = false;
     welcomeUser.hidden = true;
