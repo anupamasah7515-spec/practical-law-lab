@@ -146,3 +146,21 @@ logoutButton.addEventListener('click', async function () {
 
     alert('You have successfully logged out.');
 });
+
+
+
+// PROJECT LIBRARY NAVIGATION
+
+const exploreProjects = document.getElementById('explore-projects');
+const projectLibrary = document.getElementById('project-library');
+const backToDashboard = document.getElementById('back-to-dashboard');
+
+exploreProjects.addEventListener('click', function () {
+    dashboard.hidden = true;
+    projectLibrary.hidden = false;
+});
+
+backToDashboard.addEventListener('click', function () {
+    projectLibrary.hidden = true;
+    dashboard.hidden = false;
+});
