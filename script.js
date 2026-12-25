@@ -50,7 +50,7 @@ signupForm.addEventListener('submit', async function (event) {
     signupForm.reset();
 });
 
-
+let loggedInAccountType = 'student';
 // STUDENT LOGIN
 const loginForm = document.getElementById('login-form');
 const signupSection = document.getElementById('signup');
@@ -92,6 +92,7 @@ const name = profile?.full_name ||
     'User';
 
 const accountType = data.user.user_metadata?.account_type || 'student';
+loggedInAccountType = accountType;
 const studentProjects = document.getElementById('student-projects');
 const professionalProjects = document.getElementById('professional-projects');
 
@@ -173,7 +174,7 @@ professionalExploreProjects.addEventListener('click', function () {
 backToDashboard.addEventListener('click', function () {
     projectLibrary.hidden = true;
 
-    if (professionalDashboard.hidden === false) {
+    if (loggedInAccountType === 'professional') {
         professionalDashboard.hidden = false;
     } else {
         dashboard.hidden = false;
