@@ -57,7 +57,6 @@ const signupSection = document.getElementById('signup');
 const loginSection = document.getElementById('login');
 const dashboard = document.getElementById('dashboard');
 const professionalDashboard = document.getElementById('professional-dashboard');
-const mainContent = document.querySelector('main');
 const professionalName = document.getElementById('professional-name');
 const studentName = document.getElementById('student-name');
 const logoutButton = document.getElementById('logout-button');
@@ -123,7 +122,7 @@ if (accountType === 'professional') {
 
     alert('Welcome to your Student Dashboard!');
 }
-mainContent.hidden = true;
+
 logoutButton.hidden = false;
 loginForm.reset();
 
@@ -144,7 +143,6 @@ logoutButton.addEventListener('click', async function () {
     dashboard.hidden = true;
     professionalDashboard.hidden = true;
     signupSection.hidden = false;
-    mainContent.hidden = false;
     loginSection.hidden = false;
     welcomeUser.hidden = true;
     loginLink.hidden = false;
